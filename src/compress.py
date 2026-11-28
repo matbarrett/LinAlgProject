@@ -42,3 +42,12 @@ def predicted_error(s, k):
     if total == 0:
         raise ValueError("Relative error is undefined for an all-zero original")
     return np.sqrt(np.sum(s[k:]**2) / total)
+
+
+def k_for_error(s, target):
+    """Smallest positive rank whose relative error is at most target."""
+    if not 0 <= target <= 1:
+        raise ValueError("target must be between 0 and 1")
+    for k in range(1, len(s) + 1):
+        if predicted_error(s, k) <= target:
+            return k
