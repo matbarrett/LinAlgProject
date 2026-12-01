@@ -1,26 +1,60 @@
-# Image compression with the SVD
+# How much of a photo can you throw away?
 
-Our MATH 344L image compression project. We use the SVD to approximate grayscale images, then check how much storage we save and how the images look at different ranks.
+![The bird photo at three ranks beside the original](figures/hero.png)
 
-## Notebooks
+**At rank 20, our bird image uses 13.55 times fewer stored values with 7.36% error. But tilting a striped image by just 5 degrees requires 69 times as many SVD terms at the same error limit.**
 
-1. [Images as matrices](notebooks/01%20image%20as%20matrix.ipynb): pixel values, color channels, overflow, matrix rank, and six practice exercises.
-2. [SVD and rank-k approximation](notebooks/02_svd_approximation.ipynb): reconstruction, singular values, error checks, and compression of the bird photo.
-3. [Measuring compression](notebooks/03_measuring_compression.ipynb): storage counts, relative error, camera/text/photo comparisons, clipping, and six practice exercises.
+## The question
 
-Each notebook includes saved outputs and short explanations. The shared functions are in [src/compress.py](src/compress.py), and the saved plots are in [figures/](figures/).
+How much image detail can we keep while storing fewer numbers? We compare a photo, printed text, and simple patterns to see when SVD compression works well and when it struggles.
 
-## Run the project
+## The idea
 
-Open a notebook in Google Colab and choose **Runtime > Restart session and run all**. The first code cell downloads this repository when needed, including the shared bird photo and helper functions.
+A grayscale image is a matrix of brightness values. The singular value decomposition writes it as a sum of rank-one pieces, from the largest singular value to the smallest:
 
-To run locally, install Python and the dependencies:
+$$A = \sigma_1 u_1 v_1^T + \sigma_2 u_2 v_2^T + \cdots$$
 
-```sh
-python -m pip install -r requirements.txt
-python -m jupyterlab
-```
+Keeping the first k pieces stores k(m + n + 1) numbers instead of mn. The Eckart-Young theorem says this gives the smallest Frobenius error among matrices of rank at most k.
 
-Open a notebook from `notebooks/` and restart its kernel before running all cells. Each notebook loads its own inputs, so they do not need to share a session.
+## Results
 
-The compression ratios count SVD factor entries. Milestone 3 also compares bytes for uint8 pixels versus float64 factors; neither measurement represents the size of an actual JPEG file.
+1. **More detail costs more storage.** For the 678 x 452 bird image, rank 20 gives 7.36% relative error and a count-based ratio of 13.55. Counting uint8 pixels versus float64 factors gives a smaller byte ratio of 1.69, or about 41% less raw storage. These numbers do not measure the size of a JPEG file.
+
+![Camera and text: error against rank and stored-value ratio](figures/error_vs_ratio.png)
+
+2. **Simple-looking images can still be hard to compress.** Horizontal stripes need rank 1, but a 5-degree tilt needs rank 69 to stay below 5% error. Our extra experiment compares two thin white lines: the vertical line needs rank 1, while the diagonal needs rank 256. Both have 256 white pixels, but their rows have very different relationships.
+
+![Stripe angle against rank needed for five percent error](figures/angles.png)
+
+## Limitations
+
+- A low pixel error does not guarantee readable text. A mostly correct background can hide blurred letters in the overall score.
+- Orientation matters. Moving a pattern away from the rows and columns can increase the rank needed.
+- Counting entries assumes all entries have the same cost. Floating-point factors take more bytes than uint8 pixels, and we have not built a file encoder or compared actual JPEG file sizes.
+- The bird input was already a JPEG. Saving its decoded grayscale pixels as PNG prevents another lossy save, but cannot undo the original JPEG compression.
+
+## How to run it
+
+Open any notebook below, click **Open in Colab**, then choose **Runtime > Restart session and run all**. The first cell downloads the repository when needed. There is no upload step, and the notebooks run independently.
+
+| Notebook | What it covers |
+| --- | --- |
+| [01: Images as matrices](notebooks/01%20image%20as%20matrix.ipynb) | Pixels, color channels, overflow, and rank |
+| [02: SVD approximation](notebooks/02_svd_approximation.ipynb) | Singular values, reconstruction, and rank-k images |
+| [03: Measuring compression](notebooks/03_measuring_compression.ipynb) | Storage, error, clipping, and the six exercises |
+| [04: Which images?](notebooks/04_which_images.ipynb) | Patterns, rotation, color, and the four exercises |
+| [05: Hero figure](notebooks/05_hero_figure.ipynb) | The comparison at the top of this page |
+
+The six shared functions are in [src/compress.py](src/compress.py). The tested library versions are in [requirements.txt](requirements.txt). To run locally, install them with `python -m pip install -r requirements.txt`, install JupyterLab with `python -m pip install jupyterlab`, and open the notebooks with `python -m jupyterlab`.
+
+## Data and references
+
+- Test images: `camera`, `text`, and `astronaut` from [scikit-image's sample data](https://scikit-image.org/docs/stable/api/skimage.data.html). The astronaut image is from NASA; the text image is public domain. See the linked documentation for each image's source.
+- [data/my_photo.png](data/my_photo.png): grayscale pixels from the group's existing bird image. [The data note](data/README.md) records its known repository history; the photographer and original source are not yet confirmed.
+- Synthetic patterns and plots are generated by the notebooks.
+- C. Eckart and G. Young (1936), [The approximation of one matrix by another of lower rank](https://doi.org/10.1007/BF02288367), *Psychometrika* 1, 211-218.
+- Uttaran Dutta, [MATH 344L milestone handouts](https://sites.google.com/view/math-344l/notes), Fall 2026.
+
+## About
+
+Maxwell Corwin, Mat Barrett, Adolfo Medina, and JayceAnthony Aguilar. MATH 344L, University of South Carolina, Fall 2026.
