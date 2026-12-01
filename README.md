@@ -55,6 +55,10 @@ The six shared functions are in [src/compress.py](src/compress.py). The tested l
 - C. Eckart and G. Young (1936), [The approximation of one matrix by another of lower rank](https://doi.org/10.1007/BF02288367), *Psychometrika* 1, 211-218.
 - Uttaran Dutta, [MATH 344L milestone handouts](https://sites.google.com/view/math-344l/notes), Fall 2026.
 
+
+## AI Note
+Maxwell Corwin - While I was using Colab, my Copilot extension helped me with code errors and compilation. Grammarly Pro is also used.
+
 ## About
 
 Maxwell Corwin, Mat Barrett, Adolfo Medina, and JayceAnthony Aguilar. MATH 344L, University of South Carolina, Fall 2026.
