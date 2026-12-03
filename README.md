@@ -56,7 +56,7 @@ The six shared functions are in [src/compress.py](src/compress.py). The tested l
 - Uttaran Dutta, [MATH 344L milestone handouts](https://sites.google.com/view/math-344l/notes), Fall 2026.
 
 
-## AI Note
+## Use of AI tools
 Maxwell Corwin - While I was using Colab, my Copilot extension helped me with code errors and compilation. Grammarly Pro is also used.
 
 ## About
