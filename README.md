@@ -59,6 +59,8 @@ The six shared functions are in [src/compress.py](src/compress.py). The tested l
 ## Use of AI tools
 Maxwell Corwin - While I was using Colab, my Copilot extension helped me with code errors and compilation. Grammarly Pro is also used.
 
+ChatGPT/Codex also reviewed the repository against the milestone checklist, ran the notebook code locally to check results, searched for the bird image's source, and updated the image attribution and this disclosure.
+
 ## About
 
 Maxwell Corwin, Mat Barrett, Adolfo Medina, and JayceAnthony Aguilar. MATH 344L, University of South Carolina, Fall 2026.
